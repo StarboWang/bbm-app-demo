@@ -1,0 +1,47 @@
+/* ========== RESET & BASE ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg-primary: #FAF8F5;
+  --bg-secondary: #F5F0EB;
+  --bg-tertiary: #EDE5DD;
+  --bg-card: #FFFFFF;
+  --bg-dark: #2C2A27;
+  --bg-video: #1E1D1B;
+  --text-primary: #2C2A27;
+  --text-secondary: #6B6560;
+  --text-tertiary: #9E9792;
+  --text-inverse: #FAF8F5;
+  --accent-warm: #D4875C;
+  --accent-amber: #C9A54E;
+  --accent-sage: #7A9E7E;
+  --accent-sage-light: #E8F0E9;
+  --accent-warm-light: #FDF0E8;
+  --accent-amber-light: #FBF5E4;
+  --risk-high: #C75B4A;
+  --risk-high-light: #FDE8E4;
+  --risk-medium: #D4875C;
+  --risk-medium-light: #FDF0E8;
+  --border: rgba(44, 42, 39, 0.06);
+  --border-strong: rgba(44, 42, 39, 0.1);
+  --shadow-sm: 0 1px 3px rgba(44, 42, 39, 0.04), 0 1px 2px rgba(44, 42, 39, 0.03);
+  --shadow-md: 0 4px 12px rgba(44, 42, 39, 0.06), 0 2px 4px rgba(44, 42, 39, 0.03);
+  --shadow-lg: 0 8px 24px rgba(44, 42, 39, 0.08), 0 4px 8px rgba(44, 42, 39, 0.04);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --font: -apple-system, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', sans-serif;
+}
+html { font-size: 16px; }
+body {
+  font-family: var(--font);
+  background: #1a1917;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+  min-height: 100vh;
+  padding: 20px;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}

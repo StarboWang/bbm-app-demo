@@ -1,0 +1,7 @@
+.DS_Store
+.claude/worktrees/
+.playwright-cli/
+*.swp
+*.tmp
+*.log
+node_modules/
