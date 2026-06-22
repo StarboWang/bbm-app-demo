@@ -66,3 +66,73 @@ function showDeleteFragmentModal(source) {
     { label: '确认删除', class: 'modal-btn-danger', action: () => { pausePlayback(); showToast('已删除'); } }
   ]);
 }
+
+// ========== PLAYBACK DOWNLOAD / SHARE ==========
+let dlState = { timer: null, progress: 0, attempt: 0, thenShare: false, failAt: 55 };
+
+function showDownloadOverlay(thenShare) {
+  dlState.thenShare = !!thenShare;
+  dlState.progress = 0;
+  dlState.attempt = 0;
+  updateDownloadProgress(0);
+  setDownloadState('downloading');
+  document.getElementById('downloadOverlay').classList.add('visible');
+  runDownloadProgress();
+}
+
+function runDownloadProgress() {
+  clearInterval(dlState.timer);
+  const willFail = dlState.attempt === 0;
+  const target = willFail ? dlState.failAt : 100;
+  dlState.timer = setInterval(() => {
+    dlState.progress = Math.min(target, dlState.progress + 2);
+    updateDownloadProgress(dlState.progress);
+    if (dlState.progress >= target) {
+      clearInterval(dlState.timer);
+      dlState.timer = null;
+      setTimeout(() => setDownloadState(willFail ? 'failed' : 'success'), 250);
+      if (!willFail) setTimeout(finishDownload, 850);
+    }
+  }, 60);
+}
+
+function retryDownload() {
+  dlState.attempt += 1;
+  dlState.progress = 0;
+  updateDownloadProgress(0);
+  setDownloadState('downloading');
+  runDownloadProgress();
+}
+
+function updateDownloadProgress(pct) {
+  const fill = document.getElementById('dlProgressBar');
+  const text = document.getElementById('dlProgressPct');
+  if (fill) fill.style.width = pct + '%';
+  if (text) text.textContent = Math.round(pct) + '%';
+}
+
+function setDownloadState(state) {
+  const overlay = document.getElementById('downloadOverlay');
+  if (!overlay) return;
+  overlay.classList.remove('state-downloading', 'state-failed', 'state-success');
+  overlay.classList.add('state-' + state);
+}
+
+function finishDownload() {
+  closeDownloadOverlay();
+  if (dlState.thenShare) triggerSystemShare();
+  else showToast('已保存到相册');
+}
+
+function closeDownloadOverlay() {
+  if (dlState.timer) { clearInterval(dlState.timer); dlState.timer = null; }
+  document.getElementById('downloadOverlay').classList.remove('visible');
+}
+
+function triggerSystemShare() {
+  if (navigator.share) {
+    navigator.share({ title: 'BBM 看护回放', text: '分享一段回放视频' }).catch(() => showToast('已取消分享'));
+  } else {
+    showToast('已调起系统分享');
+  }
+}

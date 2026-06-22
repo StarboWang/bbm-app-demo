@@ -109,6 +109,34 @@
       </div>
     </div>
 
+    <!-- Download Fullscreen Overlay -->
+    <div class="download-overlay" id="downloadOverlay">
+      <div class="download-card">
+        <div class="download-state download-state-downloading">
+          <div class="download-icon-ring">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+          <div class="download-title">正在下载回放视频</div>
+          <div class="download-subtitle">请保持设备在线，请勿切换页面</div>
+          <div class="download-progress">
+            <div class="download-progress-track"><div class="download-progress-fill" id="dlProgressBar"></div></div>
+            <div class="download-progress-pct" id="dlProgressPct">0%</div>
+          </div>
+        </div>
+        <div class="download-state download-state-failed">
+          <div class="download-icon-fail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div class="download-title">下载失败</div>
+          <div class="download-subtitle">网络连接中断，请检查网络后重试</div>
+          <div class="download-actions">
+            <div class="download-btn download-btn-secondary" onclick="closeDownloadOverlay()">取消</div>
+            <div class="download-btn download-btn-primary" onclick="retryDownload()">重试</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Landscape Fullscreen Overlay -->
     <div class="landscape-fullscreen" id="landscapeFullscreen">
       <div class="landscape-video" id="landscapeVideo">
@@ -583,8 +611,8 @@
             <div class="scene-photo" style="background-image:url('assets/baby-scenes/sleeping-baby-crib.jpg')"></div>
             <div class="playback-timestamp"><div class="live-brand-logo"><svg viewBox="0 0 24 24" fill="white" width="14" height="14"><text x="12" y="17" font-size="16" font-weight="700" text-anchor="middle" fill="white">M</text></svg></div><div class="live-rec-dot"></div><span>2026.4.10 18:30:00</span></div>
             <div class="playback-player-actions">
-              <div class="playback-player-action" onclick="event.stopPropagation();pausePlayback();showToast('已保存到相册')" title="下载"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
-              <div class="playback-player-action" onclick="event.stopPropagation();pausePlayback();showToast('已调起分享')" title="分享"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
+              <div class="playback-player-action" onclick="event.stopPropagation();pausePlayback();showDownloadOverlay(false)" title="下载"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+              <div class="playback-player-action" onclick="event.stopPropagation();pausePlayback();showDownloadOverlay(true)" title="分享"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
               <div class="playback-player-action danger" onclick="event.stopPropagation();showDeleteFragmentModal('sd')" title="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
             </div>
             <div class="playback-controls">
@@ -637,8 +665,8 @@
             <div class="scene-photo" style="background-image:url('assets/baby-scenes/sleeping-baby-crib.jpg')"></div>
             <div class="playback-timestamp"><div class="live-brand-logo"><svg viewBox="0 0 24 24" fill="white" width="14" height="14"><text x="12" y="17" font-size="16" font-weight="700" text-anchor="middle" fill="white">M</text></svg></div><div class="live-rec-dot"></div><span>2026.4.10 15:20:00</span></div>
             <div class="playback-player-actions">
-              <div class="playback-player-action" onclick="event.stopPropagation();pausePlayback();showToast('已保存到相册')" title="下载"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
-              <div class="playback-player-action" onclick="event.stopPropagation();pausePlayback();showToast('已调起分享')" title="分享"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
+              <div class="playback-player-action" onclick="event.stopPropagation();pausePlayback();showDownloadOverlay(false)" title="下载"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+              <div class="playback-player-action" onclick="event.stopPropagation();pausePlayback();showDownloadOverlay(true)" title="分享"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
               <div class="playback-player-action danger" onclick="event.stopPropagation();showDeleteFragmentModal('cloud')" title="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
             </div>
           </div>

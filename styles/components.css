@@ -477,6 +477,82 @@ input[type="range"].range-input::-webkit-slider-thumb {
 .modal-btn-secondary { background: var(--bg-secondary); color: var(--text-primary); }
 .modal-btn-danger { background: var(--risk-high); color: white; }
 
+/* Download fullscreen overlay */
+.download-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 210;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.download-overlay.visible { display: flex; }
+.download-card {
+  width: 100%;
+  max-width: 320px;
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  padding: 28px 22px 22px;
+  text-align: center;
+  animation: fadeInUp 0.3s ease;
+}
+.download-state { display: none; }
+.download-overlay.state-downloading .download-state-downloading,
+.download-overlay.state-success .download-state-downloading,
+.download-overlay.state-failed .download-state-failed { display: block; }
+.download-icon-ring, .download-icon-fail {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.download-icon-ring { background: var(--accent-warm-light); color: var(--accent-warm); }
+.download-icon-fail { background: var(--risk-high-light); color: var(--risk-high); }
+.download-icon-ring svg, .download-icon-fail svg { width: 26px; height: 26px; }
+.download-title { font-size: 17px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+.download-subtitle { font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 20px; }
+.download-progress { display: flex; align-items: center; gap: 10px; }
+.download-progress-track {
+  flex: 1;
+  height: 6px;
+  background: var(--bg-secondary);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.download-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent-warm);
+  border-radius: 3px;
+  transition: width 0.12s linear;
+}
+.download-progress-pct {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  min-width: 36px;
+  text-align: right;
+}
+.download-actions { display: flex; gap: 10px; }
+.download-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.download-btn:active { opacity: 0.7; }
+.download-btn-primary { background: var(--accent-warm); color: white; }
+.download-btn-secondary { background: var(--bg-secondary); color: var(--text-primary); }
+
 /* Toast */
 .toast-container {
   position: absolute;
