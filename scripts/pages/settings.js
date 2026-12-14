@@ -372,3 +372,29 @@ function updateSoundSensitivity() {
   const guardDesc = document.getElementById('soundStatusDesc');
   if (guardDesc && val) guardDesc.textContent = '开 · ' + labels[val];
 }
+
+function toggleEnvironmentNotice(row) {
+  const enabled = !row.querySelector('.toggle-switch').classList.contains('on');
+  document.querySelectorAll(`[data-alert="${row.dataset.alert}"] .toggle-switch`)
+    .forEach(el => el.classList.toggle('on', enabled));
+}
+
+function updateEnvironment(key) {
+  const page = document.getElementById('page-' + key + '-settings');
+  const [low, high] = page.querySelectorAll('input');
+  const enabled = page.querySelector('.detection-card .on');
+  const unit = page.querySelector('.range-unit').textContent;
+  const value = parseFloat(page.querySelector('.current-value-number').textContent);
+  const valid = low.checkValidity() && high.checkValidity() && low.valueAsNumber < high.valueAsNumber;
+  const outside = value < low.valueAsNumber || value > high.valueAsNumber;
+  const status = page.querySelector('.current-value-status');
+  status.textContent = !valid ? '请检查范围' : outside ? '超出范围' : '正常';
+  status.style.color = valid && !outside ? 'var(--accent-sage)' : '#bd4939';
+  document.getElementById(key + 'StatusDesc').textContent = !enabled ? '关' :
+    valid ? `开 · ${low.value}-${high.value}${unit}` : '开 · 请检查范围';
+}
+
+for (const key of ['temp', 'humidity']) {
+  document.querySelectorAll(`#page-${key}-settings input`).forEach(input =>
+    input.addEventListener('input', () => updateEnvironment(key)));
+}

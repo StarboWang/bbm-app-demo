@@ -52,9 +52,13 @@ function simulateNewEvent() {
   setTimeout(() => {
     const list = document.getElementById('eventList');
     if (!list) return;
-    const types = ['哭声检测','移动侦测','声音检测','宝宝跟随','围栏告警','温湿度异常','遮脸检测'];
-    const descs = ['检测到宝宝哭声','画面检测到移动','环境声音超过阈值','宝宝离开画面','宝宝走出围栏范围','温度超出设定范围','检测到面部遮挡'];
-    const idx = Math.floor(Math.random() * types.length);
+    const types = ['哭声检测','移动侦测','声音检测','宝宝跟随','围栏告警','温度告警','湿度告警','遮脸检测'];
+    const descs = ['检测到宝宝哭声','画面检测到移动','环境声音超过阈值','宝宝离开画面','宝宝走出围栏范围','温度超出设定范围','湿度超出设定范围','检测到面部遮挡'];
+    const available = types.map((_, i) => i).filter(i => {
+      const key = {5: 'temp', 6: 'humidity'}[i];
+      return !key || document.querySelector('#page-' + key + '-settings .detection-card .on');
+    });
+    const idx = available[Math.floor(Math.random() * available.length)];
     const now = new Date();
     const t = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
     const card = document.createElement('div');
