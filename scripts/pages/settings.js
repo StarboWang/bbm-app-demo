@@ -374,6 +374,7 @@ function updateSoundSensitivity() {
 }
 
 function toggleEnvironmentNotice(row) {
+  if (row.getAttribute('aria-disabled') === 'true') return;
   const enabled = !row.querySelector('.toggle-switch').classList.contains('on');
   document.querySelectorAll(`[data-alert="${row.dataset.alert}"] .toggle-switch`)
     .forEach(el => el.classList.toggle('on', enabled));
@@ -383,6 +384,12 @@ function updateEnvironment(key) {
   const page = document.getElementById('page-' + key + '-settings');
   const [low, high] = page.querySelectorAll('input');
   const enabled = page.querySelector('.detection-card .on');
+  document.querySelectorAll(`[data-alert="${key}"]`).forEach(row => {
+    row.setAttribute('aria-disabled', String(!enabled));
+    row.style.opacity = enabled ? '' : '0.5';
+    row.style.cursor = enabled ? '' : 'not-allowed';
+    if (!enabled) row.querySelector('.toggle-switch').classList.remove('on');
+  });
   const unit = page.querySelector('.range-unit').textContent;
   const value = parseFloat(page.querySelector('.current-value-number').textContent);
   const valid = low.checkValidity() && high.checkValidity() && low.valueAsNumber < high.valueAsNumber;
