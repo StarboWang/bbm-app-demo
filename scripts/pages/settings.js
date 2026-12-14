@@ -9,7 +9,7 @@ function togglePresenceWithMutex(el, statusDescId, bodyId) {
     // 检查围栏/禁区是否已开启
     const zoneToggle = document.querySelector('#page-zone-settings .toggle-switch');
     if (zoneToggle && zoneToggle.classList.contains('on')) {
-      showModal('围栏/禁区将失效', '<p>开启宝宝跟随后，摄像头会跟随宝宝移动，您已设置的安全围栏和禁区将不再生效。确认开启？</p>', [
+      showModal('围栏/禁区将失效', '<p>开启宝宝追踪后，摄像头会跟随宝宝移动，您已设置的安全围栏和禁区将不再生效。确认开启？</p>', [
         { label: '取消', class: 'modal-btn-secondary', action: () => hideModal() },
         { label: '确认开启', class: 'modal-btn-primary', action: () => {
           hideModal();
@@ -26,7 +26,7 @@ function togglePresenceWithMutex(el, statusDescId, bodyId) {
           if (desc) desc.textContent = '开';
           const body = document.getElementById(bodyId);
           if (body) { body.classList.add('visible'); body.classList.remove('disabled'); }
-          showToast('宝宝跟随已开启，围栏/禁区已关闭');
+          showToast('宝宝追踪已开启，围栏/禁区已关闭');
         }}
       ]);
       return;
@@ -42,14 +42,14 @@ function togglePresenceWithMutex(el, statusDescId, bodyId) {
 function toggleZoneWithMutex(el, statusDescId, bodyId) {
   const willTurnOn = !el.classList.contains('on');
   if (willTurnOn) {
-    // 检查宝宝跟随是否已开启
+    // 检查宝宝追踪是否已开启
     const presenceToggle = document.querySelector('#page-presence-settings .toggle-switch');
     if (presenceToggle && presenceToggle.classList.contains('on')) {
-      showModal('宝宝跟随将失效', '<p>设置围栏/禁区后，摄像头将固定监控指定区域，宝宝跟随功能将不再生效。确认设置？</p>', [
+      showModal('宝宝追踪将失效', '<p>设置围栏/禁区后，摄像头将固定监控指定区域，宝宝追踪功能将不再生效。确认设置？</p>', [
         { label: '取消', class: 'modal-btn-secondary', action: () => hideModal() },
         { label: '确认设置', class: 'modal-btn-primary', action: () => {
           hideModal();
-          // 关闭宝宝跟随
+          // 关闭宝宝追踪
           if (presenceToggle) {
             presenceToggle.classList.remove('on');
             const presenceDesc = document.getElementById('presenceStatusDesc');
@@ -62,7 +62,7 @@ function toggleZoneWithMutex(el, statusDescId, bodyId) {
           if (desc) desc.textContent = '开 · 1 围栏';
           const body = document.getElementById(bodyId);
           if (body) { body.classList.add('visible'); body.classList.remove('disabled'); }
-          showToast('安全区域已开启，宝宝跟随已关闭');
+          showToast('安全区域已开启，宝宝追踪已关闭');
         }}
       ]);
       return;

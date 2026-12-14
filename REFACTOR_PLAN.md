@@ -147,7 +147,7 @@ BBMApp/
 - `page-cry-settings` 哭声检测
 - `page-sound-settings` 环境声音检测
 - `page-zone-settings` 安全区域
-- `page-presence-settings` 宝宝跟随
+- `page-presence-settings` 宝宝追踪
 - `page-temperature-humidity-settings` 温湿度报警
 - `page-device-notification-settings` 通知管理
 - `page-dnd-settings` 免打扰时段
